@@ -1,0 +1,269 @@
+{
+  "dados": {
+    "arquivo": "data/raw/credit_approval.csv",
+    "resumo": {
+      "registros": 45000,
+      "colunas": 14,
+      "preditores": 13,
+      "aprovados": 10000,
+      "rejeitados": 35000,
+      "taxa_aprovacao": 0.2222222222222222,
+      "nulos": 0,
+      "duplicados": 0
+    },
+    "taxa_aprovacao": 0.2222222222222222,
+    "inadimplencia_anterior": {
+      "yes_total": 22858,
+      "yes_aprovados": 0,
+      "yes_taxa": 0.0,
+      "no_total": 22142,
+      "no_aprovados": 10000,
+      "no_taxa": 0.45163038569234937
+    },
+    "anomalias": {
+      "idade_acima_de_100": 7,
+      "idade_maxima": 144,
+      "renda_acima_de_1_milhao": 24,
+      "renda_maxima": 7200766.0,
+      "experiencia_incompativel": 0,
+      "historico_incompativel": 873,
+      "percentual_renda_divergente": 0,
+      "maior_diferenca_percentual_renda": 0.010000000000000009
+    },
+    "preditores": [
+      "person_age",
+      "person_gender",
+      "person_education",
+      "person_income",
+      "person_emp_exp",
+      "person_home_ownership",
+      "loan_amnt",
+      "loan_intent",
+      "loan_int_rate",
+      "loan_percent_income",
+      "cb_person_cred_hist_length",
+      "credit_score",
+      "previous_loan_defaults_on_file"
+    ]
+  },
+  "modelo": {
+    "resultado": {
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "max_features": 0.5,
+      "class_weight": "balanced",
+      "n_estimators": 200,
+      "limiar": 0.5,
+      "acuracia": 0.9263333333333333,
+      "acuracia_balanceada": 0.903,
+      "precisao": 0.8172757475083057,
+      "revocacao": 0.861,
+      "especificidade": 0.945,
+      "f1": 0.8385682980277576,
+      "roc_auc": 0.9764038214285715,
+      "pr_auc": 0.9338338326139446,
+      "tp": 1722,
+      "fp": 385,
+      "tn": 6615,
+      "fn": 278
+    },
+    "busca_cv": {
+      "parametros_vencedores": {
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": 0.5,
+        "class_weight": "balanced"
+      },
+      "f1_cv": 0.8368702984726533,
+      "desvio_f1_cv": 0.004873908632121273,
+      "candidatos_avaliados": 36,
+      "folds": 5,
+      "semente": 42
+    }
+  },
+  "avaliacao_teste": {
+    "metricas": {
+      "limiar": 0.5,
+      "tp": 1722.0,
+      "fp": 385.0,
+      "tn": 6615.0,
+      "fn": 278.0,
+      "revocacao": 0.861,
+      "especificidade": 0.945,
+      "precisao": 0.8172757475083057,
+      "f1": 0.8385682980277576,
+      "acuracia": 0.9263333333333333,
+      "acuracia_balanceada": 0.903,
+      "roc_auc": 0.9764038214285715,
+      "pr_auc": 0.9338338326139446
+    },
+    "baseline_maioria": {
+      "limiar": 0.5,
+      "tp": 0.0,
+      "fp": 0.0,
+      "tn": 7000.0,
+      "fn": 2000.0,
+      "revocacao": 0.0,
+      "especificidade": 1.0,
+      "precisao": 0.0,
+      "f1": 0.0,
+      "acuracia": 0.7777777777777778,
+      "acuracia_balanceada": 0.5,
+      "roc_auc": 0.5,
+      "pr_auc": 0.2222222222222222
+    },
+    "melhor_limiar_por_f1_diagnostico": {
+      "limiar": 0.53,
+      "f1": 0.8432539682539683,
+      "revocacao": 0.85,
+      "especificidade": 0.9525714285714286,
+      "precisao": 0.8366141732283464,
+      "acuracia": 0.9297777777777778
+    },
+    "metricas_por_grupo": [
+      {
+        "variavel": "previous_loan_defaults_on_file",
+        "grupo": "No",
+        "registros": 4405,
+        "taxa_real_aprovacao": 0.4540295119182747,
+        "revocacao": 0.861,
+        "especificidade": 0.83991683991684,
+        "precisao": 0.8172757475083057,
+        "f1": 0.8385682980277576,
+        "acuracia": 0.849489216799092,
+        "acuracia_balanceada": 0.85045841995842,
+        "roc_auc": 0.9313208939708939,
+        "pr_auc": 0.9338338326139446
+      },
+      {
+        "variavel": "previous_loan_defaults_on_file",
+        "grupo": "Yes",
+        "registros": 4595,
+        "taxa_real_aprovacao": 0.0,
+        "revocacao": 0.0,
+        "especificidade": 1.0,
+        "precisao": 0.0,
+        "f1": 0.0,
+        "acuracia": 1.0,
+        "acuracia_balanceada": 0.5,
+        "roc_auc": null,
+        "pr_auc": null
+      },
+      {
+        "variavel": "person_gender",
+        "grupo": "female",
+        "registros": 3945,
+        "taxa_real_aprovacao": 0.2164765525982256,
+        "revocacao": 0.8512880562060889,
+        "especificidade": 0.9417664186347461,
+        "precisao": 0.8015435501653804,
+        "f1": 0.8256672345258376,
+        "acuracia": 0.9221799746514575,
+        "acuracia_balanceada": 0.8965272374204175,
+        "roc_auc": 0.9752603880571911,
+        "pr_auc": 0.9282197634556443
+      },
+      {
+        "variavel": "person_gender",
+        "grupo": "male",
+        "registros": 5055,
+        "taxa_real_aprovacao": 0.22670623145400592,
+        "revocacao": 0.868237347294939,
+        "especificidade": 0.9475569199283704,
+        "precisao": 0.8291666666666667,
+        "f1": 0.8482523444160273,
+        "acuracia": 0.9295746785361029,
+        "acuracia_balanceada": 0.9078971336116547,
+        "roc_auc": 0.9772742188452208,
+        "pr_auc": 0.9379979983599566
+      }
+    ]
+  },
+  "importancias": {
+    "impureza_top": {
+      "cat__previous_loan_defaults_on_file_Yes": 0.414577293710385,
+      "num__loan_int_rate": 0.1383698639104612,
+      "num__loan_percent_income": 0.11100858021552903,
+      "num__person_income": 0.10189967278647201,
+      "num__credit_score": 0.0457747870625495,
+      "num__loan_amnt": 0.037429484684656,
+      "cat__person_home_ownership_RENT": 0.028972305300534212,
+      "num__person_age": 0.022016042325053012,
+      "num__person_emp_exp": 0.01953218024231045,
+      "num__cb_person_cred_hist_length": 0.018466801866631813,
+      "cat__loan_intent_VENTURE": 0.01041937416052769,
+      "cat__person_home_ownership_OWN": 0.010345997636610442,
+      "cat__loan_intent_HOMEIMPROVEMENT": 0.00700752972779815,
+      "cat__loan_intent_EDUCATION": 0.005852365843924426,
+      "cat__person_gender_male": 0.0051297739008508494
+    },
+    "permutacao": [
+      {
+        "variavel": "previous_loan_defaults_on_file",
+        "importancia": 0.2994618714285715,
+        "desvio": 0.004618556477738637
+      },
+      {
+        "variavel": "loan_int_rate",
+        "importancia": 0.04049559285714295,
+        "desvio": 0.0008894936293378447
+      },
+      {
+        "variavel": "loan_percent_income",
+        "importancia": 0.03733078571428581,
+        "desvio": 0.0004040827500371244
+      },
+      {
+        "variavel": "person_home_ownership",
+        "importancia": 0.028178950000000057,
+        "desvio": 0.0011755611783227581
+      },
+      {
+        "variavel": "person_income",
+        "importancia": 0.026288471428571446,
+        "desvio": 0.0004962937270099163
+      },
+      {
+        "variavel": "loan_intent",
+        "importancia": 0.01007702857142867,
+        "desvio": 0.000554993378063061
+      },
+      {
+        "variavel": "credit_score",
+        "importancia": 0.003015585714285773,
+        "desvio": 0.00043509405715481297
+      },
+      {
+        "variavel": "loan_amnt",
+        "importancia": 0.0026078214285714997,
+        "desvio": 0.0002283605288188583
+      },
+      {
+        "variavel": "person_age",
+        "importancia": 0.0009018142857143863,
+        "desvio": 0.00015773344118923197
+      },
+      {
+        "variavel": "cb_person_cred_hist_length",
+        "importancia": 0.0003567714285715118,
+        "desvio": 9.664413366275791e-05
+      },
+      {
+        "variavel": "person_emp_exp",
+        "importancia": 0.0003562357142857797,
+        "desvio": 0.0001660749455848507
+      },
+      {
+        "variavel": "person_education",
+        "importancia": 5.9914285714346424e-05,
+        "desvio": 5.667215329580518e-05
+      },
+      {
+        "variavel": "person_gender",
+        "importancia": 4.3778571428654266e-05,
+        "desvio": 7.31838975262864e-05
+      }
+    ]
+  },
+  "nota": "Base sintética (SMOTENC) derivada do Credit Risk dataset; os números descrevem este dataset e não devem ser generalizados sem validação externa. O limiar 0,5 foi mantido; o melhor limiar por F1 no teste é diagnóstico."
+}
